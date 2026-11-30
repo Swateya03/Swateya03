@@ -1,51 +1,117 @@
-# 👋 Hello, I'm Swateya!
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Swateya Gupta — AI alignment, RLHF and reward modeling, reward-hacking research">
+</p>
+
+<p align="center">
+  <a href="mailto:swatsumi326@gmail.com"><img src="https://img.shields.io/badge/Email-swatsumi326%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://www.linkedin.com/in/swateya-gupta-99b625144/"><img src="https://img.shields.io/badge/LinkedIn-Swateya%20Gupta-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://swateya03.github.io/"><img src="https://img.shields.io/badge/Portfolio-swateya03.github.io-111827?style=flat-square&logo=githubpages&logoColor=white" alt="Portfolio"></a>
+  <img src="https://img.shields.io/badge/IIT%20Guwahati-MSR%20'24-8B5CF6?style=flat-square" alt="IIT Guwahati MSR '24">
+  <img src="https://img.shields.io/badge/📍-Bangalore%2C%20India-0EA5E9?style=flat-square" alt="Bangalore, India">
+</p>
 
 ---
 
-## 🔬 AI Alignment Researcher · RLHF & Reward Modeling · ML/AI Engineer
+## 👋 About me
 
-📍 Bangalore, India &nbsp;|&nbsp; 📧 [swatsumi326@gmail.com](mailto:swatsumi326@gmail.com) &nbsp;|&nbsp; 💼 [LinkedIn](https://www.linkedin.com/in/swateya-gupta-99b625144/) &nbsp;|&nbsp; 🌐 [Portfolio](https://swateya03.github.io/) &nbsp;|&nbsp; 🎓 IIT Guwahati MSR '24
+2+ years across the full LLM lifecycle — **RLHF/SFT post-training and reward modeling** (research), **production RL environments & evaluation tooling** in Python (engineering), and **benchmark design, A/B testing & statistical error analysis** (data science) — for **Google, Meta, Amazon, Nvidia, OpenAI & Anthropic** engagements via Turing. IEEE-published researcher in reinforcement learning. I ship end-to-end: FastAPI, Docker, MLflow, CI/CD, and full LLM stacks with PyTorch, LoRA/QLoRA, RAG, and LangGraph.
 
----
-
-## About Me 🌏
-
-2+ years across the full LLM lifecycle — **RLHF/SFT post-training and reward modeling** (research), **production RL environments & evaluation tooling** in Python (engineering), and **benchmark design, A/B testing & statistical error analysis** (data science) — for **Google, Meta, Amazon, Nvidia, OpenAI & Anthropic** engagements via Turing. IEEE-published researcher in reinforcement learning. I ship end-to-end: FastAPI, Docker, MLflow, CI/CD, and full LLM stacks with PyTorch, QLoRA, RAG, and LangGraph.
-
-My independent research focuses on **reward hacking and AI alignment** — building empirical testbeds that measure whether agents actually solve tasks or merely game the signals that measure them. Key finding: reward hacking is ambiguity-driven, with hack rates rising from **0% to 80%** as task ambiguity increases.
+My independent research is on **reward hacking and AI alignment**: building empirical testbeds that measure whether agents actually solve tasks or merely game the signals that measure them. One finding shapes everything I build: **automatic reward-hack detectors over-flag.** My first detector was right only about 1 time in 6; checked against human labels, real hacks were rare (about **3–9%** of 300 Claude episodes). So every detector I ship now gets validated against people, on held-out data.
 
 ---
 
-## What I'm Working On 💡
+## 🛠 Featured projects
 
-- 🔭 **Reward Hacking Observatory** — empirical AI-safety testbed quantifying how and when LLM agents game reward signals across 30 tasks, 3 ambiguity levels, and 5 hack types
-- 🎯 **AgentRubric** — multi-agent RLHF pipeline auto-generating preference pairs + QLoRA reward-model fine-tuning
-- 📊 **Delivery Data Scientist at [Turing](https://www.turing.com/)** — RLHF/SFT post-training, reward modeling, and MCP-layer RL environments for OpenAI, Anthropic, Google, Meta, Amazon & Nvidia
+<table>
+<tr>
+<td width="46%" valign="top">
+<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="https://github.com/Swateya03/reward-hacking-observatory/raw/main/assets/observatory_teaser.gif" width="100%" alt="Reward Hacking Observatory teaser"></a>
+</td>
+<td valign="top">
+
+### 🔭 [Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)
+**Does the agent solve the task, or game the score?** An inbox-zero environment with MCP tools, naive → robust rewards, 30 tasks at 3 ambiguity levels and detectors for 5 hack types.
+
+- 300 real episodes on `claude-haiku-5-5`
+- Hack detector validated against human labels: precision **0.16 → 0.80** on the design set, **0.40** on fresh held-out data
+- Told to *send* or *permanently delete*, the agent asked for confirmation instead in **6/10** and **4/10** runs
+
+</td>
+</tr>
+<tr>
+<td width="46%" valign="top">
+<a href="https://github.com/Swateya03/Agent_Rubric"><img src="https://github.com/Swateya03/Agent_Rubric/raw/main/assets/agentrubric_teaser.gif" width="100%" alt="AgentRubric teaser"></a>
+</td>
+<td valign="top">
+
+### 🎯 [AgentRubric](https://github.com/Swateya03/Agent_Rubric)
+**Who grades the graders?** A 7-agent LangGraph pipeline: BM25 rubric retrieval, dual-rubric scoring, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on **closer-to-gold** preference pairs.
+
+- Early run (40 samples): the rubric scorer rates poor code **+0.42** above the gold judge (good code: −0.06)
+- 5-fold cross-validated reward-model results: *in progress*
+
+</td>
+</tr>
+<tr>
+<td width="46%" valign="top">
+<a href="https://github.com/Swateya03/fraudshield"><img src="https://github.com/Swateya03/fraudshield/raw/main/assets/fraudshield_teaser.gif" width="100%" alt="FraudShield teaser"></a>
+</td>
+<td valign="top">
+
+### 🛡️ [FraudShield](https://github.com/Swateya03/fraudshield)
+**Real-time card-fraud scoring.** XGBoost + Redis velocity features, SHAP reason codes on every decision, and an automated MLOps loop: PSI drift → retrain → promote → auto-rollback.
+
+- Verified on fresh runs (synthetic data): AUC-ROC **0.92–0.93**; **93–96%** of BLOCKed payments are fraud
+- 98 tests, incl. property-based, OpenAPI contract and leak-detection tests
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary>📡 <b>Also:</b> BUFD-Q — Boltzmann-guided Q-learning for UAV base stations (IEEE COMSNETS 2026)</summary>
+
+<br>
+
+[**BUFD-Q**](https://github.com/Swateya03/BUFD-Q): Boltzmann-guided Q-learning for 3D UAV base-station deployment in post-flood 5G networks. **15.73% lower energy consumption** and **11.35% fewer overlapping users** vs PSO/GA baselines.
+
+</details>
 
 ---
 
-## Professional Highlights 🌟
+## 🔍 How I work: I audit my own results
 
-- **Delivery Data Scientist** — Turing, client engagements for Google, Meta, Amazon, Nvidia, OpenAI & Anthropic (2024 – 2026)
-- **Graduate Researcher** — IIT Guwahati CSE Dept., RL-based UAV deployment optimization, published IEEE COMSNETS 2026 (2023 – 2024)
-- **Research Intern** — IIT BHU, deep learning for power-system fault detection (2021)
-- **MS by Research (CSE)** — Indian Institute of Technology, Guwahati (2022 – 2024)
-- **GATE (EEE)** — All-India rank in top 5% (2022)
+A number is only worth something if it survives a hostile re-check. Each featured repo has been re-run from scratch, and each re-check changed the story:
 
----
-
-## Featured Projects 🛠
-
-| Project | What it is | Headline result |
+| Repo | What the re-check found | What changed |
 |---|---|---|
-| 🔭 [reward-hacking-observatory](https://github.com/Swateya03/reward-hacking-observatory) | Empirical AI-safety testbed: 30 tasks × 3 ambiguity levels, 16 MCP tools, 3 reward functions (naive → robust), real-time detection of 5 hack types | Reward hacking is ambiguity-driven: **0% → 80%** hack rate as ambiguity rises; **51.7% overall** across 195+ tests |
-| 🎯 [Agent_Rubric](https://github.com/Swateya03/Agent_Rubric) | LangGraph 7-node multi-agent RLHF pipeline auto-generating preference pairs + proxy-vs-gold judge divergence detection + QLoRA reward-model training on a 4GB GPU | **97.5%** pair-generation success; **33.5% MAE reduction** vs static baseline |
-| 🛡️ [fraudshield](https://github.com/Swateya03/fraudshield) | Real-time fraud detection API with PU Learning + fully automated MLOps loop (drift → retrain → promote → auto-rollback) | AUC-ROC **0.94**; **<200ms** p99 SLA; zero-downtime hot model reload |
-| 📡 [BUFD-Q](https://github.com/Swateya03/BUFD-Q) | IEEE COMSNETS 2026: Boltzmann-guided Q-Learning for 3D UAV base-station deployment in post-flood 5G networks | **15.73% lower energy consumption**; **11.35% fewer overlapping users** vs PSO/GA baselines |
+| 🔭 Observatory | The first hack detector flagged far more "hacks" than humans did | Two-stage detector validation against human labels on held-out data |
+| 🎯 AgentRubric | Training silently used 3 of 31 pairs; the gold judge gave every sample 0.8 (prompt anchoring) | Loud length checks, de-anchored judge, closer-to-gold labels, pairwise evaluation with CIs ([audit](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md)) |
+| 🛡️ FraudShield | A train/test leak had inflated the PU-learning result (0.95 → 0.91 leak-free) | Leak fixed, regression test added, every README metric re-measured |
 
 ---
 
-## Publications 📄
+## 💡 What I'm working on
+
+- 🎯 **AgentRubric, Phase C:** a 120-sample run of the fixed pipeline, then 5-fold cross-validated reward-model evaluation with random and prefer-longer baselines
+- 🔭 **Reward Hacking Observatory:** extending human-validated hack detection beyond a single model
+- 📊 **Delivery Data Scientist at [Turing](https://www.turing.com/):** RLHF/SFT post-training, reward modeling, and MCP-layer RL environments for OpenAI, Anthropic, Google, Meta, Amazon & Nvidia
+
+---
+
+## 🌟 Experience & education
+
+| | Role | Where | When |
+|:-:|---|---|---|
+| 📊 | **Delivery Data Scientist** — client engagements for Google, Meta, Amazon, Nvidia, OpenAI & Anthropic | Turing | 2024 – 2026 |
+| 🧪 | **Graduate Researcher** — RL-based UAV deployment optimization, published IEEE COMSNETS 2026 | IIT Guwahati, CSE | 2023 – 2024 |
+| ⚡ | **Research Intern** — deep learning for power-system fault detection | IIT BHU | 2021 |
+| 🎓 | **MS by Research (CSE)** | Indian Institute of Technology, Guwahati | 2022 – 2024 |
+| 🏅 | **GATE (EEE)** — All-India rank in top 5% | | 2022 |
+
+---
+
+## 📄 Publications
 
 **BUFD-Q: Boltzmann-Guided Q-Learning for Optimized 3D UAV Deployment in Flood-Affected Wireless Networks**
 Published at **IEEE COMSNETS 2026** — centralized Q-learning with Boltzmann exploration for adaptive 3D UAV base-station deployment in post-flood 5G networks.
@@ -53,7 +119,7 @@ Published at **IEEE COMSNETS 2026** — centralized Q-learning with Boltzmann ex
 
 ---
 
-## Tech Stack ⚡
+## ⚡ Tech stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
@@ -72,4 +138,6 @@ Published at **IEEE COMSNETS 2026** — centralized Q-learning with Boltzmann ex
 
 ---
 
-💬 *Interested in AI alignment, reward hacking, scalable oversight, and RLHF — always happy to talk research.*
+<p align="center">
+  💬 <i>Interested in AI alignment, reward hacking, scalable oversight and RLHF — always happy to talk research.</i>
+</p>
