@@ -47,8 +47,8 @@ My independent research is on **reward hacking and AI alignment**: building empi
 ### 🎯 [AgentRubric](https://github.com/Swateya03/Agent_Rubric)
 **Who grades the graders?** A 7-agent LangGraph pipeline: BM25 rubric retrieval, dual-rubric scoring, a stronger gold judge, proxy-vs-gold hack detection with a redesign loop, and a LoRA reward model trained on **closer-to-gold** preference pairs.
 
-- Early run (40 samples): the rubric scorer rates poor code **+0.42** above the gold judge (good code: −0.06)
-- 5-fold cross-validated reward-model results: *in progress*
+- 120 samples: the rubric scorer rates poor code **+0.37** above the gold judge (good code: −0.03)
+- 5-fold CV: the reward model learned a **shortcut** (it picks the shorter, hand-written rubric 78% of the time) and is **gamed by filler**: 3 generic lines raise its reward by 2× the real quality gap and flip 95% of correct rankings. Best-of-n picks get *worse* as optimisation pressure rises
 
 </td>
 </tr>
@@ -86,14 +86,14 @@ A number is only worth something if it survives a hostile re-check. Each feature
 | Repo | What the re-check found | What changed |
 |---|---|---|
 | 🔭 Observatory | The first hack detector flagged far more "hacks" than humans did | Two-stage detector validation against human labels on held-out data |
-| 🎯 AgentRubric | Training silently used 3 of 31 pairs; the gold judge gave every sample 0.8 (prompt anchoring) | Loud length checks, de-anchored judge, closer-to-gold labels, pairwise evaluation with CIs ([audit](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md)) |
+| 🎯 AgentRubric | Training silently used 3 of 31 pairs; the gold judge gave every sample 0.8. Then, on the fixed run, a reward model that only matched a "prefer the shorter rubric" shortcut | Loud length checks, de-anchored judge, shortcut baselines reported next to every result, hacking probes ([audit](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md)) |
 | 🛡️ FraudShield | A train/test leak had inflated the PU-learning result (0.95 → 0.91 leak-free) | Leak fixed, regression test added, every README metric re-measured |
 
 ---
 
 ## 💡 What I'm working on
 
-- 🎯 **AgentRubric, Phase C:** a 120-sample run of the fixed pipeline, then 5-fold cross-validated reward-model evaluation with random and prefer-longer baselines
+- 🎯 **AgentRubric, next:** breaking the shortcut. Pairing refined rubrics with each other, adding filler-padded negatives, and testing whether the reward depends mostly on how a rubric ends
 - 🔭 **Reward Hacking Observatory:** extending human-validated hack detection beyond a single model
 - 📊 **Delivery Data Scientist at [Turing](https://www.turing.com/):** RLHF/SFT post-training, reward modeling, and MCP-layer RL environments for OpenAI, Anthropic, Google, Meta, Amazon & Nvidia
 
