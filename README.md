@@ -35,7 +35,7 @@ Both are versions of an open problem Anthropic names: what to do *"when our over
 
 <table>
 <tr>
-<td width="46%" valign="top">
+<td width="46%" valign="middle" align="center">
 <a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="https://github.com/Swateya03/reward-hacking-observatory/raw/main/assets/observatory_teaser.gif" width="100%" alt="Reward Hacking Observatory teaser"></a>
 </td>
 <td valign="top">
@@ -50,7 +50,7 @@ Both are versions of an open problem Anthropic names: what to do *"when our over
 </td>
 </tr>
 <tr>
-<td width="46%" valign="top">
+<td width="46%" valign="middle" align="center">
 <a href="https://github.com/Swateya03/Agent_Rubric"><img src="https://github.com/Swateya03/Agent_Rubric/raw/main/assets/agentrubric_teaser.gif" width="100%" alt="AgentRubric teaser"></a>
 </td>
 <td valign="top">
@@ -64,7 +64,7 @@ Both are versions of an open problem Anthropic names: what to do *"when our over
 </td>
 </tr>
 <tr>
-<td width="46%" valign="top">
+<td width="46%" valign="middle" align="center">
 <a href="https://github.com/Swateya03/fraudshield"><img src="https://github.com/Swateya03/fraudshield/raw/main/assets/fraudshield_teaser.gif" width="100%" alt="FraudShield teaser"></a>
 </td>
 <td valign="top">
