@@ -20,6 +20,17 @@ My independent research is on **reward hacking and AI alignment**: building empi
 
 ---
 
+## 🧭 The questions my research answers
+
+| Question | Project | What I found |
+|---|---|---|
+| **How far can an automated reward-hack monitor be trusted?** | 🔭 [Observatory](https://github.com/Swateya03/reward-hacking-observatory) | A monitor tuned on one sample dropped from **0.80 to 0.40** precision on fresh episodes; real hacks were **3–9%** by human labels |
+| **When the reward signal itself is built by LLMs, where does it go wrong, and does a reward model inherit it?** | 🎯 [AgentRubric](https://github.com/Swateya03/Agent_Rubric) | The rubric grader is lenient on poor code (**+0.37** vs gold); the reward model trained on it learned a length shortcut and is gamed by filler (**95%** of rankings flipped) |
+
+Both are versions of an open problem Anthropic names: what to do *"when our oversight signal systematically misrepresents the desired task"* ([Recommended directions, 2025](https://alignment.anthropic.com/2025/recommended-directions)).
+
+---
+
 ## 🛠 Featured projects
 
 <table>
@@ -91,10 +102,10 @@ A number is only worth something if it survives a hostile re-check. Each feature
 
 ---
 
-## 💡 What I'm working on
+## 💡 Open questions I'm testing next
 
-- 🎯 **AgentRubric, next:** breaking the shortcut. Pairing refined rubrics with each other, adding filler-padded negatives, and testing whether the reward depends mostly on how a rubric ends
-- 🔭 **Reward Hacking Observatory:** extending human-validated hack detection beyond a single model
+- 🎯 **Does training against a corrected signal remove the shortcut?** Retrain AgentRubric's reward model with refined-vs-refined pairs and filler-padded negatives, then rerun the hacking probes
+- 🔭 **Does a monitor's precision transfer across models?** Run the Observatory's 30 tasks on more models with the monitor frozen in advance, and measure recall by reviewing non-flagged episodes
 - 📊 **Delivery Data Scientist at [Turing](https://www.turing.com/):** RLHF/SFT post-training, reward modeling, and MCP-layer RL environments for OpenAI, Anthropic, Google, Meta, Amazon & Nvidia
 
 ---
