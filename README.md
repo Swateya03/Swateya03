@@ -20,14 +20,17 @@ My independent research is on **reward hacking and AI alignment**: building empi
 
 ---
 
-## 🧭 The questions my research answers
+## 🧭 Recent open questions my research partly answers
 
-| Question | Project | What I found |
+Each row starts from something Anthropic published in the last three months and left open.
+
+| Open question (source) | Project | What I found (a partial answer) |
 |---|---|---|
-| **How far can an automated reward-hack monitor be trusted?** | 🔭 [Observatory](https://github.com/Swateya03/reward-hacking-observatory) | A monitor tuned on one sample dropped from **0.80 to 0.40** precision on fresh episodes; real hacks were **3–9%** by human labels |
-| **When the reward signal itself is built by LLMs, where does it go wrong, and does a reward model inherit it?** | 🎯 [AgentRubric](https://github.com/Swateya03/Agent_Rubric) | The rubric grader is lenient on poor code (**+0.37** vs gold); the reward model trained on it learned a length shortcut and is gamed by filler (**95%** of rankings flipped) |
+| Penalising a monitor's verdicts is risky because **monitors make errors**. How large are those errors in practice? ([GRAFT, Oct 2026](https://alignment.anthropic.com/2026/graft/)) | 🔭 [Observatory](https://github.com/Swateya03/reward-hacking-observatory) | Large. Checked against human labels on held-out episodes, my first hack monitor was right about **1 time in 6**; a revised one reached **0.40** precision. Real hacks were only **3–9%** of 300 Claude episodes |
+| A cheat detector and model graders were used with **no false-negative rate or human validation reported**. How do you measure what a cheat detector misses? ([Automated Subtle Emergent Misalignment Research, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)) | 🔭 [Observatory](https://github.com/Swateya03/reward-hacking-observatory) | The method, not yet the number: freeze the detector, label a fresh sample, and send **non-flagged** episodes to human review. My bound on missed hacks is still wide |
+| RL on hackable environments produced a model that **tries to satisfy the grader**. How easily can a learned grader be satisfied without real quality? ([Training a Misaligned Reward Seeker, Sep 2026](https://alignment.anthropic.com/2026/reward-seeker/)) | 🎯 [AgentRubric](https://github.com/Swateya03/Agent_Rubric) | Very easily. **Three filler lines** raise my reward model's score by 2× its real quality gap and flip **95%** of its correct rankings. Under best-of-n, good picks fall from **0.50 to 0.43** |
 
-Both are versions of an open problem Anthropic names: what to do *"when our oversight signal systematically misrepresents the desired task"* ([Recommended directions, 2025](https://alignment.anthropic.com/2025/recommended-directions)).
+All three fall under a problem Anthropic named in 2025: what to do *"when our oversight signal systematically misrepresents the desired task"* ([Recommended directions](https://alignment.anthropic.com/2025/recommended-directions)).
 
 ---
 
