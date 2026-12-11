@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Swateya Gupta. Reward hacking, AI oversight, RLHF. I build testbeds that measure whether a model solves the task, or games the signal that measures it.">
+  <img src="assets/hero.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, oversight. I study when AI systems game the signals meant to oversee them, and how far the monitors that should catch them can be trusted.">
 </p>
 
 <p align="center">
