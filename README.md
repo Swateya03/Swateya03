@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero_v3.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, oversight. I study when AI systems game the signals meant to oversee them, and how far the monitors that should catch them can be trusted.">
+  <img src="assets/hero_v4.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, scalable oversight. When optimisation outpaces oversight: I measure where proxy rewards diverge from intended behaviour, and whether the monitors meant to catch it can be trusted.">
 </p>
 
 <p align="center">
