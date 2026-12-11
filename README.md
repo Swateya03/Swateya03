@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero_v4.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, scalable oversight. When optimisation outpaces oversight: I measure where proxy rewards diverge from intended behaviour, and whether the monitors meant to catch it can be trusted.">
+  <img src="assets/hero_v5.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, scalable oversight. When optimisation outpaces oversight.">
 </p>
 
 <p align="center">
