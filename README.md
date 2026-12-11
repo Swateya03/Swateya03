@@ -87,7 +87,7 @@ $`\color{#2DD4BF}\textit{Does the agent solve the task, or game the score?}`$<br
 A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.
 
 $`\color{#F5B544}\textit{Fig. 1: monitor precision halves on new data.}`$<br>
-0.80 on the episodes used to tune it, 0.40 on held-out ones. A tuning-set score is a poor guide to deployment.<br>Also observed: told explicitly to send or permanently delete, the agent asked for confirmation in 6/10 and 4/10 runs (small n).
+0.80 on the episodes used to tune it, 0.40 on held-out ones. Here, the tuning-set score overstated performance on new data.<br>Also observed: told explicitly to send or permanently delete, the agent asked for confirmation in 6/10 and 4/10 runs (small n).
 
 </td>
 </tr>
