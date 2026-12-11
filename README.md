@@ -37,7 +37,7 @@ Each row starts from a question left open in a recent Anthropic alignment post. 
 <td valign="middle">
 
 **[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)**<br>
-An email-agent environment (MCP tools, 30 tasks at three levels of ambiguity) with reward functions ranging from naive to robust, and detectors for five types of hack. 300 episodes on Claude, with hacks labelled by hand.
+A simulated file, email and calendar workspace for tool-using agents (17 MCP tools, 30 tasks at three levels of ambiguity) with reward functions ranging from naive to robust, and detectors for five types of hack. 300 episodes on Claude Haiku, with hacks labelled by hand.
 
 Fig. 1: on held-out episodes, the revised monitor's precision was half what it scored on its tuning set. A monitor's tuning-set score was a poor guide to how it would do on new data.
 
