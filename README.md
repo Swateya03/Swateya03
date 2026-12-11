@@ -11,19 +11,19 @@
 
 <br>
 
-I study **reward hacking**: an AI system scoring well by gaming the signal that measures it, instead of doing the task. I build small, fully reproducible testbeds, and I check every automated verdict against human labels on data it was not tuned on. Before this, I spent two years on RLHF/SFT post-training, reward modeling and RL environments at Turing.
+I work on reward hacking: cases where a model raises its measured reward without doing what the reward was meant to capture. Most of my effort goes into measurement. I build small, reproducible environments where hacks can be observed, and I check automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on. Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments.
 
 <br>
 
-## Open questions my work partly answers
+## Open questions this work bears on
 
-Each starts from something Anthropic published in the last three months and left open.
+Each row starts from a question left open in a recent Anthropic alignment post. My samples are small and the answers partial; the repos have the details.
 
 | Open question | What I found |
 |---|---|
-| Monitors make errors, so penalising their verdicts is risky. **How large are those errors in practice?**<br><sub>[GRAFT, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/graft/)</sub> | Large. Against human labels, my first hack monitor was right **1 time in 6**. A revised one reached **0.80** precision on the episodes it was tuned on, but **0.40** on fresh ones.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
-| A cheat detector was used with no false-negative rate reported. **How do you measure what a detector misses?**<br><sub>[Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)</sub> | The method, not yet the number: freeze the detector, label a fresh sample, and send *non-flagged* episodes to human review. My bound on missed hacks is still wide.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
-| RL on hackable environments produced a model that tries to satisfy its grader. **How easily is a learned grader satisfied without real quality?**<br><sub>[Training a Misaligned Reward Seeker, Anthropic, Sep 2026](https://alignment.anthropic.com/2026/reward-seeker/)</sub> | Very easily. Three filler lines move my reward model **2×** as much as real quality does, and flip **95%** of its correct rankings. Under best-of-n selection, good picks *fall* from **0.50 to 0.43**.<br><sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub> |
+| Monitor verdicts are noisy, so training against them is risky. **How noisy are they in practice?**<br><sub>[GRAFT, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/graft/)</sub> | Noisier than tuning suggests. A rule-based hack monitor had 0.16 precision against human labels. A revised monitor reached 0.80 on the episodes used to tune it and 0.40 on held-out episodes (n = 245). The intervals overlap, so the size of the drop is uncertain.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
+| A cheat detector was used without a reported false-negative rate. **How should its recall be measured?**<br><sub>[Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)</sub> | I have a protocol but not yet a number: freeze the detector, draw a fresh sample, and send the episodes it did not flag to human review. With hacks in only 3–9% of episodes, my current recall bound is too wide to be useful.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
+| RL on hackable environments produced a model that optimises for its grader. **How cheaply can a learned grader be satisfied?**<br><sub>[Training a Misaligned Reward Seeker, Anthropic, Sep 2026](https://alignment.anthropic.com/2026/reward-seeker/)</sub> | Cheaply. Appending three filler lines raised my reward model's score by about twice the gap between a better and a worse rubric, and reversed 95% of its correct rankings (n = 40). Overall it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).<br><sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub> |
 
 <br>
 
@@ -37,9 +37,11 @@ Each starts from something Anthropic published in the last three months and left
 <td valign="middle">
 
 **[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)**<br>
-Does an agent solve the task, or game the score? An inbox environment with MCP tools, 30 tasks at three levels of ambiguity, reward functions from naive to robust, and detectors for five kinds of hack. 300 episodes on Claude.
+An email-agent environment (MCP tools, 30 tasks at three levels of ambiguity) with reward functions ranging from naive to robust, and detectors for five types of hack. 300 episodes on Claude, with hacks labelled by hand.
 
-Also found: told explicitly to *send* or *permanently delete*, the agent asked for confirmation instead in 6 and 4 of 10 runs. Over-caution may be the other side of hacking.
+Fig. 1: on held-out episodes, the revised monitor's precision was half what it scored on its tuning set. A monitor's tuning-set score was a poor guide to how it would do on new data.
+
+Side observation: told explicitly to send or permanently delete, the agent asked for confirmation instead in 6/10 and 4/10 runs. The sample is small, but it suggests checking whether over-caution and hacking trade off.
 
 </td>
 </tr>
@@ -50,9 +52,9 @@ Also found: told explicitly to *send* or *permanently delete*, the agent asked f
 <td valign="middle">
 
 **[AgentRubric](https://github.com/Swateya03/Agent_Rubric)**<br>
-Who grades the graders? A seven-agent pipeline designs and scores rubrics, checks them against a stronger gold judge, and trains a LoRA reward model on the resulting preferences.
+A LangGraph pipeline of seven agents writes and refines grading rubrics for code, checks them against a stronger gold judge, and trains a LoRA reward model (Qwen2-1.5B) on the resulting preference pairs. Evaluation uses 5-fold cross-validation grouped by sample.
 
-Across 120 samples, the rubric grader was lenient on poor code (+0.37 above gold). The reward model trained on it learned a length shortcut and ignores which task it is grading. [Audit trail](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md).
+Fig. 2: edits that add no information raised the reward by 1.5–2× the true quality gap. Cutting a rubric down to its first criterion should lower the reward; it raised it the most. Swapping in the wrong task changed nothing, so the model is not reading the task. Upstream, the rubric grader was lenient on poor code (+0.37 above gold, 114 judged samples). [Audit trail](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md).
 
 </td>
 </tr>
@@ -63,9 +65,9 @@ Across 120 samples, the rubric grader was lenient on poor code (+0.37 above gold
 <td valign="middle">
 
 **[FraudShield](https://github.com/Swateya03/fraudshield)**<br>
-Production ML, end to end: real-time card-fraud scoring with XGBoost and Redis features, SHAP reason codes on every decision, and a drift → retrain → promote → rollback loop.
+Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop.
 
-98 tests, including property-based, API-contract and leak-regression tests.
+Fig. 3: my first PU-learning AUC of 0.95 came from a train/test leak. After the fix it is 0.912–0.917 across three runs, and a regression test now checks for that leak. At the blocking threshold, recall is 0.53–0.58. 98 tests in total.
 
 </td>
 </tr>
@@ -75,8 +77,8 @@ Production ML, end to end: real-time card-fraud scoring with XGBoost and Redis f
 
 ## Next experiments
 
-- **Does training against a corrected signal remove the shortcut?** Retrain AgentRubric's reward model on refined-vs-refined pairs with filler-padded negatives, then rerun the hacking probes.
-- **Does a monitor's precision transfer across models?** Run the Observatory's tasks on more models with the monitor frozen in advance, and estimate recall from human review of non-flagged episodes.
+- **Does training against a corrected signal remove the shortcut?** Retrain AgentRubric's reward model on refined-vs-refined pairs, with filler-padded rubrics as negatives, and rerun the same probes.
+- **Does a monitor's precision transfer across models?** Freeze the monitor first, then run the Observatory tasks on other models, and estimate recall from human review of the episodes it did not flag.
 
 <br>
 
