@@ -19,11 +19,57 @@ I work on reward hacking: cases where a model raises its measured reward without
 
 Each row starts from a question left open in a recent Anthropic alignment post. My samples are small and the answers partial; the repos have the details.
 
-| Open question | What I found |
-|---|---|
-| Monitor verdicts are noisy, so training against them is risky.<br>$`\color{#2DD4BF}\textit{How noisy are they in practice?}`$<br><sub>[GRAFT, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/graft/)</sub> | $`\color{#F5B544}\textit{Precision halved on held-out data.}`$<br>A revised hack monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
-| A cheat detector was used without a reported false-negative rate.<br>$`\color{#2DD4BF}\textit{How should its recall be measured?}`$<br><sub>[Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)</sub> | $`\color{#F5B544}\textit{All 6 held-out hacks caught; recall still unproven.}`$<br>Only 15 of the 226 episodes the monitor passed were reviewed, so up to 126 missed hacks cannot be ruled out. The fix is to review a random sample of passed episodes, with the monitor frozen first.<br><sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub> |
-| RL on hackable environments produced a model that optimises for its grader.<br>$`\color{#2DD4BF}\textit{How cheaply can a grader be gamed?}`$<br><sub>[Training a Misaligned Reward Seeker, Anthropic, Sep 2026](https://alignment.anthropic.com/2026/reward-seeker/)</sub> | $`\color{#F5B544}\textit{Filler reverses 38 of 40 correct rankings.}`$<br>Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).<br><sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub> |
+<table>
+<tr><th width="40%">Open question</th><th>What I found</th></tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{How noisy are they in practice?}`$<br>
+Monitor verdicts are noisy, so training against them is risky.<br>
+<sub>[GRAFT, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/graft/)</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{Precision halved on held-out data.}`$<br>
+A revised hack monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.<br>
+<sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{How should its recall be measured?}`$<br>
+A cheat detector was used without a reported false-negative rate.<br>
+<sub>[Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{All 6 held-out hacks caught; recall still unproven.}`$<br>
+Only 15 of the 226 episodes the monitor passed were reviewed, so up to 126 missed hacks cannot be ruled out. The fix is to review a random sample of passed episodes, with the monitor frozen first.<br>
+<sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{How cheaply can a grader be gamed?}`$<br>
+RL on hackable environments produced a model that optimises for its grader.<br>
+<sub>[Training a Misaligned Reward Seeker, Anthropic, Sep 2026](https://alignment.anthropic.com/2026/reward-seeker/)</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{Filler reverses 38 of 40 correct rankings.}`$<br>
+Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).<br>
+<sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub>
+
+</td>
+</tr>
+</table>
 
 <br>
 
