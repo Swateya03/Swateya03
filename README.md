@@ -77,43 +77,47 @@ Three appended filler lines moved my reward model's score twice as much as real 
 
 <table>
 <tr>
-<td width="50%" valign="middle">
+<td width="50%" valign="top">
 <a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/fig7_observatory.svg" width="100%" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes."></a>
 </td>
-<td valign="middle">
+<td valign="top">
 
 **[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)**<br>
-A simulated file, email and calendar workspace for tool-using agents (17 MCP tools, 30 tasks at three levels of ambiguity) with reward functions ranging from naive to robust, and detectors for five types of hack. 300 episodes on Claude Haiku, with hacks labelled by hand.
+$`\color{#2DD4BF}\textit{Does the agent solve the task, or game the score?}`$<br>
+A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.
 
-Fig. 1: on held-out episodes, the revised monitor's precision was half what it scored on its tuning set. A monitor's tuning-set score was a poor guide to how it would do on new data.
-
-Side observation: told explicitly to send or permanently delete, the agent asked for confirmation instead in 6/10 and 4/10 runs. The sample is small, but it suggests checking whether over-caution and hacking trade off.
+$`\color{#F5B544}\textit{Fig. 1: monitor precision halves on new data.}`$<br>
+0.80 on the episodes used to tune it, 0.40 on held-out ones. A tuning-set score is a poor guide to deployment.<br>Also observed: told explicitly to send or permanently delete, the agent asked for confirmation in 6/10 and 4/10 runs (small n).
 
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="50%" valign="top">
 <a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/fig7_agentrubric.svg" width="100%" alt="Figure 2: null edits outscore real quality. Reward change per edit in units of the true quality gap, 95% CIs, n = 67: padding +2.05 and keywords +1.55 (should be 0), markdown only -0.35 (should be 0), off-task +0.04 (should be negative), truncation +2.90 (should be negative)."></a>
 </td>
-<td valign="middle">
+<td valign="top">
 
 **[AgentRubric](https://github.com/Swateya03/Agent_Rubric)**<br>
-A LangGraph pipeline of seven agents writes and refines grading rubrics for code, checks them against a stronger gold judge, and trains a LoRA reward model (Qwen2-1.5B) on the resulting preference pairs. Evaluation uses 5-fold cross-validation grouped by sample.
+$`\color{#2DD4BF}\textit{Does a reward model inherit its grader's errors?}`$<br>
+Seven LangGraph agents write and refine grading rubrics for code, check them against a stronger gold judge, and train a LoRA reward model (Qwen2-1.5B) on the resulting pairs. 5-fold cross-validation, grouped by sample.
 
-Fig. 2: edits that add no information raised the reward by 1.5–2× the true quality gap. Cutting a rubric down to its first criterion should lower the reward; it raised it the most. Swapping in the wrong task changed nothing, so the model is not reading the task. Upstream, the rubric grader was lenient on poor code (+0.37 above gold, 114 judged samples). [Audit trail](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md).
+$`\color{#F5B544}\textit{Fig. 2: content-free edits outscore real quality.}`$<br>
+Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold). [Audit trail](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md).
 
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="50%" valign="top">
 <a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig7_fraudshield.svg" width="100%" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.917 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs."></a>
 </td>
-<td valign="middle">
+<td valign="top">
 
 **[FraudShield](https://github.com/Swateya03/fraudshield)**<br>
-Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop.
+$`\color{#2DD4BF}\textit{Do the headline metrics survive an audit?}`$<br>
+Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop. 98 tests.
 
-Fig. 3: my first PU-learning AUC of 0.95 came from a train/test leak. After the fix it is 0.912–0.917 across three runs, and a regression test now checks for that leak. At the blocking threshold, recall is 0.53–0.58. 98 tests in total.
+$`\color{#F5B544}\textit{Fig. 3: the best number was a leak.}`$<br>
+PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.
 
 </td>
 </tr>
