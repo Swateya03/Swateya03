@@ -32,7 +32,7 @@ Each starts from something Anthropic published in the last three months and left
 <table>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/card_observatory.svg" width="100%" alt="Figure 1, Reward Hacking Observatory: monitor precision drops on unseen data. Rule monitor v1: 0.16 on its tuned set, 0.12 on fresh episodes. Revised monitor v2: 0.80 on its tuned set, 0.40 on fresh episodes. 95 percent confidence intervals."></a>
+<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/fig_observatory.svg" width="100%" alt="Figure 1: monitor precision under distribution shift. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes."></a>
 </td>
 <td valign="middle">
 
@@ -45,7 +45,7 @@ Also found: told explicitly to *send* or *permanently delete*, the agent asked f
 </tr>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/card_agentrubric.svg" width="100%" alt="Figure 2, AgentRubric: edits that add nothing beat real quality. In units of the real quality gap: three filler lines 2.05, one buzzword line 1.55, keeping only the first criterion 2.90, swapping in the wrong task 0.04."></a>
+<a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/fig_agentrubric.svg" width="100%" alt="Figure 2: reward model is exploitable by null edits. Reward gain per edit as a multiple of the true quality gap: padding 2.05x, keywords 1.55x, truncation to first criterion 2.90x, off-task 0.04x. n = 67 held-out pairs."></a>
 </td>
 <td valign="middle">
 
@@ -58,7 +58,7 @@ Across 120 samples, the rubric grader was lenient on poor code (+0.37 above gold
 </tr>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/fraudshield"><img src="assets/card_fraudshield.svg" width="100%" alt="Figure 3, FraudShield re-measured from scratch over three fresh runs: PU-learning AUC 0.95 with a train/test leak, 0.91 after the fix; AUC-ROC 0.92 to 0.93; precision when it blocks 0.93 to 0.96; recall 0.53 to 0.58."></a>
+<a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig_fraudshield.svg" width="100%" alt="Figure 3: evaluation after a leakage audit. PU-learning AUC 0.912 to 0.917 after fixing a leak (retracted estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58, over 3 runs."></a>
 </td>
 <td valign="middle">
 
