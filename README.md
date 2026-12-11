@@ -32,7 +32,7 @@ Each starts from something Anthropic published in the last three months and left
 <table>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/card_observatory.svg" width="100%" alt="Reward Hacking Observatory: hack-monitor precision against human labels. Rule monitor v1: 0.16. Revised, on its design set: 0.80. Revised, on fresh episodes: 0.40. Real hacks were 3 to 9 percent of 300 episodes."></a>
+<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/card_observatory.svg" width="100%" alt="Reward Hacking Observatory, hack-monitor precision against human labels with 95% confidence intervals. Rule monitor v1 on its design set: 0.16 (0.04 to 0.32). Revised monitor v2 on its design set: 0.80 (0.33 to 1.00). Revised monitor on fresh episodes: 0.40 (0.19 to 0.60)."></a>
 </td>
 <td valign="middle">
 
@@ -45,7 +45,7 @@ Also found: told explicitly to *send* or *permanently delete*, the agent asked f
 </tr>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/card_agentrubric.svg" width="100%" alt="AgentRubric: what moves the reward model. Real quality gap: 1.00. Three filler lines: 2.05. One buzzword line: 1.55. Wrong task swapped in: 0.04. Mean reward change in real-gap units over 67 held-out pairs."></a>
+<a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/card_agentrubric.svg" width="100%" alt="AgentRubric, mean reward change in units of the real quality gap, with 95% confidence intervals over 67 held-out pairs. Real quality gap: 1.00. Three filler lines: 2.05 (1.82 to 2.28). One buzzword line: 1.55 (1.36 to 1.74). Wrong task: 0.04 (minus 0.05 to 0.13)."></a>
 </td>
 <td valign="middle">
 
@@ -58,14 +58,14 @@ Across 120 samples, the rubric grader was lenient on poor code (+0.37 above gold
 </tr>
 <tr>
 <td width="50%" valign="middle">
-<a href="https://github.com/Swateya03/fraudshield"><img src="assets/card_fraudshield.svg" width="100%" alt="FraudShield, verified on fresh runs: AUC-ROC 0.92 to 0.93; 93 to 96 percent of blocked payments are fraud; PU-learning result 0.95 to 0.91 after fixing a train/test leak; 98 tests."></a>
+<a href="https://github.com/Swateya03/fraudshield"><img src="assets/card_fraudshield.svg" width="100%" alt="FraudShield, verified on three fresh runs on synthetic data. AUC-ROC 0.924 (0.919 to 0.929). AUC-PR 0.842 (0.836 to 0.848). Precision when it blocks 0.945 (0.93 to 0.96). Recall when it blocks 0.555 (0.53 to 0.58)."></a>
 </td>
 <td valign="middle">
 
 **[FraudShield](https://github.com/Swateya03/fraudshield)**<br>
 Production ML, end to end: real-time card-fraud scoring with XGBoost and Redis features, SHAP reason codes on every decision, and a drift → retrain → promote → rollback loop.
 
-A re-check found a train/test leak that had inflated one result. It is fixed, and a regression test now guards it.
+98 tests, including property-based, API-contract and leak-regression tests.
 
 </td>
 </tr>
