@@ -197,7 +197,7 @@ PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed
 
 - **Does training against a corrected signal remove the shortcut?** Retrain AgentRubric's reward model on refined-vs-refined pairs, with filler-padded rubrics as negatives, and rerun the same probes.
 - **Does a monitor's precision transfer across models?** Freeze the monitor first, then run the Observatory tasks on other models, and estimate recall from human review of the episodes it did not flag.
-- **Does the Jacobian lens miss influence that travels through the model's own tokens?** The [J-lens](https://transformer-circuits.pub/2026/workspace/index.html) is a derivative taken in a single forward pass with the text held fixed, so a concept that matters only after the model writes it and reads it back, as in chain-of-thought, may not show up. Test this by comparing J-lens readouts with interventions that let the model regenerate its own continuation.
+- **Does the Jacobian lens miss influence that travels through the model's own tokens?** The [J-lens](https://transformer-circuits.pub/2026/workspace/index.html) reads one forward pass over fixed text; I am testing what that leaves out.
 - **Can workspace evidence inform questions about model welfare?** [Anthropic's paper](https://transformer-circuits.pub/2026/workspace/index.html) leaves open whether J-space access relates to experience. A narrow first step: check whether the model's reports about its own internal states track what is actually present in the J-space.
 
 <br>
