@@ -75,6 +75,72 @@ Three appended filler lines moved my reward model's score twice as much as real 
 
 <br>
 
+## Seen first at small scale
+
+Anthropic's [December 2026 Alignment Risk Update](https://www.anthropic.com/news/risk-report-updates) (10 Dec) reports four monitoring problems that my projects had already measured, on a much smaller scale, 9–15 days earlier.
+
+<table>
+<tr><th width="45%">Anthropic reports</th><th>What I had found</th></tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{Monitor evaluations overstate monitors.}`$<br>
+Monitor prompts were tuned on the cases used to score them, so the scores likely run high. <sub>§6.1.1.2</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{0.80 when tuned, 0.40 held-out.}`$<br>
+My revised hack monitor lost half its precision on episodes it had not been tuned on. <sub>Observatory · 28 Nov</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{False alarms bury real attempts.}`$<br>
+Frequent false positives make reviewers less likely to catch a rare real attempt. <sub>§6.1.2.5</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{Only 1 in 6 alerts was a real hack.}`$<br>
+By human label, real hacks were 3–9% of 300 episodes. <sub>Observatory · 28 Nov</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{Monitor recall is unmeasured.}`$<br>
+No evaluation yet measures what the monitors miss. <sub>§6.1.2.5</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{Up to 126 misses not ruled out.}`$<br>
+Only 15 of 226 passed episodes were reviewed; I proposed a protocol to measure recall. <sub>Observatory · 28 Nov</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{Graders under-report problems.}`$<br>
+Models acting as graders sometimes notice a flaw and do not flag it. <sub>§5.2.1</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{+0.37 lenient on poor code.}`$<br>
+A related pattern: an LLM rubric grader scored poor code well above a gold judge. <sub>AgentRubric · 1 Dec</sub>
+
+</td>
+</tr>
+</table>
+
+<br>
+
 ## Projects
 
 <table>
