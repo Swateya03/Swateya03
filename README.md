@@ -195,6 +195,8 @@ PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed
 
 ## Next experiments
 
+$`\textit{A well-posed question is already halfway to its answer.}`$
+
 - $`\textit{Does training against a corrected signal remove the shortcut?}`$
 - $`\textit{Does a monitor's precision transfer across models?}`$
 - $`\textit{Does the Jacobian lens miss what travels through the model's own tokens?}`$
