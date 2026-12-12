@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="mailto:swatsumi326@gmail.com">Email</a> &nbsp;·&nbsp;
+  <a href="https://swateya03.github.io/#contact">Email</a> &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/swateya-gupta-99b625144/">LinkedIn</a> &nbsp;·&nbsp;
   <a href="https://swateya03.github.io/">Portfolio</a> &nbsp;·&nbsp;
   <a href="https://ieeexplore.ieee.org/document/11418078">Publication</a>
