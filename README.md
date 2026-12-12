@@ -200,8 +200,6 @@ PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed
 - $`\color{#F5B544}\textit{Does the Jacobian lens miss what travels through the model's own tokens?}`$
 - $`\color{#F5B544}\textit{Can workspace evidence inform questions about model welfare?}`$
 
-<sub>Jacobian lens: [Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/index.html), Anthropic, 2026.</sub>
-
 <br>
 
 ## Experience
