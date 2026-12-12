@@ -26,7 +26,7 @@ Each row starts from a question left open in a recent Anthropic alignment post. 
 <tr>
 <td valign="top">
 
-$`\color{#2DD4BF}\textit{How noisy are they in practice?}`$<br>
+$`\color{#2DD4BF}\textit{How noisy are hack-monitor verdicts?}`$<br>
 Monitor verdicts are noisy, so training against them is risky.<br>
 <sub>[GRAFT, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/graft/)</sub>
 
@@ -42,7 +42,7 @@ A revised hack monitor scored 0.80 on the episodes used to tune it and 0.40 on h
 <tr>
 <td valign="top">
 
-$`\color{#2DD4BF}\textit{How should its recall be measured?}`$<br>
+$`\color{#2DD4BF}\textit{How should detector recall be measured?}`$<br>
 A cheat detector was used without a reported false-negative rate.<br>
 <sub>[Automated Subtle Emergent Misalignment Research, Anthropic, Oct 2026](https://alignment.anthropic.com/2026/automated-em-search/)</sub>
 
@@ -91,7 +91,7 @@ The report notes that monitor evaluations likely overestimate monitor quality, p
 <td valign="top">
 
 $`\color{#F5B544}\textit{Small example: 0.80 tuned, 0.40 held-out.}`$<br>
-My revised hack monitor scored 0.80 on its tuning episodes and 0.40 on held-out ones; the intervals overlap. <sub>Reward Hacking Observatory</sub>
+My revised hack monitor scored 0.80 on its tuning episodes and 0.40 on held-out ones; the intervals overlap. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
 
 </td>
 </tr>
@@ -105,7 +105,7 @@ Frequent false positives can make rare real attempts harder for reviewers to spo
 <td valign="top">
 
 $`\color{#F5B544}\textit{Small example: 1 in 6 alerts was real.}`$<br>
-With real hacks in 3–9% of 300 episodes, my first detector was right about 1 time in 6. <sub>Reward Hacking Observatory</sub>
+With real hacks in 3–9% of 300 episodes, my first detector was right about 1 time in 6. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
 
 </td>
 </tr>
@@ -119,7 +119,7 @@ Measuring what monitors miss is described as ongoing work. <sub>§6.1.2.5</sub>
 <td valign="top">
 
 $`\color{#F5B544}\textit{Small example: up to 126 not ruled out.}`$<br>
-Only 15 of 226 passed episodes were reviewed, so I could not rule out up to 126 misses; the repo sketches a way to estimate recall. <sub>Reward Hacking Observatory</sub>
+Only 15 of 226 passed episodes were reviewed, so I could not rule out up to 126 misses; the repo sketches a way to estimate recall. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
 
 </td>
 </tr>
@@ -176,7 +176,7 @@ Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, wh
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig7_fraudshield.svg" width="100%" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.917 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs."></a>
+<a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig8_fraudshield.svg" width="100%" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.916 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs."></a>
 </td>
 <td valign="top">
 
@@ -185,7 +185,7 @@ $`\color{#2DD4BF}\textit{Do the headline metrics survive an audit?}`$<br>
 Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop. 98 tests.
 
 $`\color{#F5B544}\textit{Fig. 3: the best number was a leak.}`$<br>
-PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.
+PU-learning AUC fell from 0.95 to 0.912–0.916 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.
 
 </td>
 </tr>
