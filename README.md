@@ -195,10 +195,10 @@ PU-learning AUC fell from 0.95 to 0.912–0.917 once a train/test leak was fixed
 
 ## Next experiments
 
-- $`\color{#F5B544}\textit{Does training against a corrected signal remove the shortcut?}`$
-- $`\color{#F5B544}\textit{Does a monitor's precision transfer across models?}`$
-- $`\color{#F5B544}\textit{Does the Jacobian lens miss what travels through the model's own tokens?}`$
-- $`\color{#F5B544}\textit{Can workspace evidence inform questions about model welfare?}`$
+- $`\textit{Does training against a corrected signal remove the shortcut?}`$
+- $`\textit{Does a monitor's precision transfer across models?}`$
+- $`\textit{Does the Jacobian lens miss what travels through the model's own tokens?}`$
+- $`\textit{Can workspace evidence inform questions about model welfare?}`$
 
 <br>
 
