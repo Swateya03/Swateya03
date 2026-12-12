@@ -75,65 +75,65 @@ Three appended filler lines moved my reward model's score twice as much as real 
 
 <br>
 
-## Seen first at small scale
+## In line with Anthropic's December 2026 risk update
 
-Anthropic's [December 2026 Alignment Risk Update](https://www.anthropic.com/news/risk-report-updates) (10 Dec) reports four monitoring problems that my projects had already measured, on a much smaller scale, 9–15 days earlier.
+Anthropic's [December 2026 Alignment Risk Update](https://www.anthropic.com/news/risk-report-updates) discusses several monitoring challenges. Some of my much smaller experiments point the same way; I list them as independent data points consistent with the report, not as evidence on its scale.
 
 <table>
-<tr><th width="45%">Anthropic reports</th><th>What I had found</th></tr>
+<tr><th width="45%">Challenge discussed in the report</th><th>A small, consistent data point from my work</th></tr>
 <tr>
 <td valign="top">
 
-$`\color{#2DD4BF}\textit{Monitor evaluations overstate monitors.}`$<br>
-Monitor prompts were tuned on the cases used to score them, so the scores likely run high. <sub>§6.1.1.2</sub>
+$`\color{#2DD4BF}\textit{Tuned monitors may score too well.}`$<br>
+The report notes that monitor evaluations likely overestimate monitor quality, partly because prompts were tuned on similar cases. <sub>§6.1.1.2</sub>
 
 </td>
 <td valign="top">
 
-$`\color{#F5B544}\textit{0.80 when tuned, 0.40 held-out.}`$<br>
-My revised hack monitor lost half its precision on episodes it had not been tuned on. <sub>Observatory · 28 Nov</sub>
+$`\color{#F5B544}\textit{Small example: 0.80 tuned, 0.40 held-out.}`$<br>
+My revised hack monitor scored 0.80 on its tuning episodes and 0.40 on held-out ones; the intervals overlap. <sub>Reward Hacking Observatory</sub>
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-$`\color{#2DD4BF}\textit{False alarms bury real attempts.}`$<br>
-Frequent false positives make reviewers less likely to catch a rare real attempt. <sub>§6.1.2.5</sub>
+$`\color{#2DD4BF}\textit{False positives can hide rare cases.}`$<br>
+Frequent false positives can make rare real attempts harder for reviewers to spot. <sub>§6.1.2.5</sub>
 
 </td>
 <td valign="top">
 
-$`\color{#F5B544}\textit{Only 1 in 6 alerts was a real hack.}`$<br>
-By human label, real hacks were 3–9% of 300 episodes. <sub>Observatory · 28 Nov</sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-$`\color{#2DD4BF}\textit{Monitor recall is unmeasured.}`$<br>
-No evaluation yet measures what the monitors miss. <sub>§6.1.2.5</sub>
-
-</td>
-<td valign="top">
-
-$`\color{#F5B544}\textit{Up to 126 misses not ruled out.}`$<br>
-Only 15 of 226 passed episodes were reviewed; I proposed a protocol to measure recall. <sub>Observatory · 28 Nov</sub>
+$`\color{#F5B544}\textit{Small example: 1 in 6 alerts was real.}`$<br>
+With real hacks in 3–9% of 300 episodes, my first detector was right about 1 time in 6. <sub>Reward Hacking Observatory</sub>
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-$`\color{#2DD4BF}\textit{Graders under-report problems.}`$<br>
-Models acting as graders sometimes notice a flaw and do not flag it. <sub>§5.2.1</sub>
+$`\color{#2DD4BF}\textit{Monitor misses are hard to measure.}`$<br>
+Measuring what monitors miss is described as ongoing work. <sub>§6.1.2.5</sub>
 
 </td>
 <td valign="top">
 
-$`\color{#F5B544}\textit{+0.37 lenient on poor code.}`$<br>
-A related pattern: an LLM rubric grader scored poor code well above a gold judge. <sub>AgentRubric · 1 Dec</sub>
+$`\color{#F5B544}\textit{Small example: up to 126 not ruled out.}`$<br>
+Only 15 of 226 passed episodes were reviewed, so I could not rule out up to 126 misses; the repo sketches a way to estimate recall. <sub>Reward Hacking Observatory</sub>
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+$`\color{#2DD4BF}\textit{Graders can let issues slide.}`$<br>
+Models acting as graders sometimes notice a flaw but do not flag it. <sub>§5.2.1</sub>
+
+</td>
+<td valign="top">
+
+$`\color{#F5B544}\textit{Related: +0.37 lenient on poor code.}`$<br>
+My LLM rubric grader scored poor code above a gold judge. I measured the leniency, not its cause. <sub>AgentRubric</sub>
 
 </td>
 </tr>
