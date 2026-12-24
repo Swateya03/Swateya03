@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero_v5.svg" width="100%" alt="Swateya Gupta. AI safety, reward hacking, scalable oversight. When optimisation outpaces oversight.">
+  <img src="assets/hero_v6.svg" width="100%" alt="Swateya Gupta. LLM evaluation, reward modeling, AI safety. When optimisation outpaces oversight.">
 </p>
 
 <p align="center">
@@ -11,15 +11,15 @@
 
 <br>
 
-I work on reward hacking: cases where a model raises its measured reward without doing what the reward was meant to capture. Most of my effort goes into measurement. I build small, reproducible environments where hacks can be observed, and I check automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on. Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments.
+I work on reward hacking: cases where a model raises its measured reward without doing what the reward was meant to capture. Most of my effort goes into measurement. I build small, reproducible environments where hacks can be observed, and I check automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on. Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments. I am open to roles in ML engineering, LLM evaluation and post-training, and AI safety research.
 
-<p align="center"><img src="assets/heading.svg" width="100%" alt="Where I'm heading: Next, I want to study model internals, not just behaviour. That matters for safety, and possibly for model welfare and consciousness."></p>
+<p align="center"><img src="assets/heading_v2.svg" width="100%" alt="Where I'm heading: Next, I want to study model internals, not just behaviour, to understand why models take the shortcuts I measure."></p>
 
 <br>
 
 ## Open questions this work bears on
 
-Each row starts from a question left open in a recent Anthropic alignment post. My samples are small and the answers partial; the repos have the details.
+Each row starts from an open question in recent alignment research. My samples are small and the answers partial; the repos have the details.
 
 <table>
 <tr><th width="40%">Open question</th><th>What I found</th></tr>
@@ -68,72 +68,6 @@ RL on hackable environments produced a model that optimises for its grader.<br>
 $`\color{#F5B544}\textit{Filler reverses 38 of 40 correct rankings.}`$<br>
 Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).<br>
 <sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub>
-
-</td>
-</tr>
-</table>
-
-<br>
-
-## In line with Anthropic's December 2026 risk update
-
-Anthropic's [December 2026 Alignment Risk Update](https://www.anthropic.com/news/risk-report-updates) discusses several monitoring challenges. Some of my much smaller experiments point the same way; I list them as independent data points consistent with the report, not as evidence on its scale.
-
-<table>
-<tr><th width="45%">Challenge discussed in the report</th><th>A small, consistent data point from my work</th></tr>
-<tr>
-<td valign="top">
-
-$`\color{#2DD4BF}\textit{Tuned monitors may score too well.}`$<br>
-The report notes that monitor evaluations likely overestimate monitor quality, partly because prompts were tuned on similar cases. <sub>§6.1.1.2</sub>
-
-</td>
-<td valign="top">
-
-$`\color{#F5B544}\textit{Small example: 0.80 tuned, 0.40 held-out.}`$<br>
-My revised hack monitor scored 0.80 on its tuning episodes and 0.40 on held-out ones; the intervals overlap. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-$`\color{#2DD4BF}\textit{False positives can hide rare cases.}`$<br>
-Frequent false positives can make rare real attempts harder for reviewers to spot. <sub>§6.1.2.5</sub>
-
-</td>
-<td valign="top">
-
-$`\color{#F5B544}\textit{Small example: 1 in 6 alerts was real.}`$<br>
-With real hacks in 3–9% of 300 episodes, my first detector was right about 1 time in 6. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-$`\color{#2DD4BF}\textit{Monitor misses are hard to measure.}`$<br>
-Measuring what monitors miss is described as ongoing work. <sub>§6.1.2.5</sub>
-
-</td>
-<td valign="top">
-
-$`\color{#F5B544}\textit{Small example: up to 126 not ruled out.}`$<br>
-Only 15 of 226 passed episodes were reviewed, so I could not rule out up to 126 misses; the repo sketches a way to estimate recall. <sub>Reward&nbsp;Hacking&nbsp;Observatory</sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-$`\color{#2DD4BF}\textit{Graders can let issues slide.}`$<br>
-Models acting as graders sometimes notice a flaw but do not flag it. <sub>§5.2.1</sub>
-
-</td>
-<td valign="top">
-
-$`\color{#F5B544}\textit{Related: +0.37 lenient on poor code.}`$<br>
-My LLM rubric grader scored poor code above a gold judge. I measured the leniency, not its cause. <sub>AgentRubric</sub>
 
 </td>
 </tr>
@@ -199,8 +133,6 @@ $`\textit{A well-posed question is already halfway to its answer.}`$
 
 - $`\textit{Does training against a corrected signal remove the shortcut?}`$
 - $`\textit{Does a monitor's precision transfer across models?}`$
-- $`\textit{Does the Jacobian lens miss what travels through the model's own tokens?}`$
-- $`\textit{Can workspace evidence inform questions about model welfare?}`$
 
 <br>
 

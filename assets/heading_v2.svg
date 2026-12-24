@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="Where I'm heading: Next, I want to study model internals, not just behaviour. That matters for safety, and possibly for model welfare and consciousness.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="Where I'm heading: Next, I want to study model internals, not just behaviour, to understand why models take the shortcuts I measure.">
 <defs>
   <linearGradient id="hd-bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#060A18"/><stop offset="0.55" stop-color="#0C1430"/><stop offset="1" stop-color="#191243"/>
@@ -21,7 +21,7 @@
 <text x="64" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" letter-spacing="3.5" fill="#2DD4BF">WHERE I'M HEADING</text>
 <line x1="64" y1="72" x2="64" y2="140" stroke="#F5B544" stroke-width="3"/>
 <text font-family="'Palatino Linotype', Palatino, 'Book Antiqua', 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-style="italic" font-size="29" fill="#F8FAFC">
-  <tspan x="84" y="98">Next, I want to study <tspan fill="#2DD4BF">model internals</tspan>, not just behaviour.</tspan>
-  <tspan x="84" y="134">That matters for safety, and possibly for <tspan fill="#2DD4BF">model welfare and consciousness</tspan>.</tspan>
+  <tspan x="84" y="98">Next, I want to study <tspan fill="#2DD4BF">model internals</tspan>, not just behaviour,</tspan>
+  <tspan x="84" y="134">to understand <tspan fill="#2DD4BF">why models take the shortcuts</tspan> I measure.</tspan>
 </text>
 </svg>
