@@ -13,8 +13,6 @@
 
 I work on reward hacking: cases where a model raises its measured reward without doing what the reward was meant to capture. Most of my effort goes into measurement. I build small, reproducible environments where hacks can be observed, and I check automated judges (monitors, LLM graders, reward models) against human labels on data they were not tuned on. Before this I spent two years at Turing on RLHF and SFT post-training, reward modelling and RL environments. I am open to roles in ML engineering, LLM evaluation and post-training, and AI safety research.
 
-<p align="center"><img src="assets/heading_v2.svg" width="100%" alt="Where I'm heading: Next, I want to study model internals, not just behaviour, to understand why models take the shortcuts I measure."></p>
-
 <br>
 
 ## Open questions this work bears on
