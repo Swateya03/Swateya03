@@ -33,7 +33,7 @@ Monitor verdicts are noisy, so training against them is risky.<br>
 
 $`\color{#F5B544}\textit{Precision halved on held-out data.}`$<br>
 A revised hack monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.<br>
-<sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub>
+<sub>Reward Hacking Observatory · code available on request</sub>
 
 </td>
 </tr>
@@ -49,7 +49,7 @@ A cheat detector was used without a reported false-negative rate.<br>
 
 $`\color{#F5B544}\textit{All 6 held-out hacks caught; recall still unproven.}`$<br>
 Only 15 of the 226 episodes the monitor passed were reviewed, so up to 126 missed hacks cannot be ruled out. The fix is to review a random sample of passed episodes, with the monitor frozen first.<br>
-<sub>[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)</sub>
+<sub>Reward Hacking Observatory · code available on request</sub>
 
 </td>
 </tr>
@@ -65,7 +65,7 @@ RL on hackable environments produced a model that optimises for its grader.<br>
 
 $`\color{#F5B544}\textit{Filler reverses 38 of 40 correct rankings.}`$<br>
 Three appended filler lines moved my reward model's score twice as much as real quality did. Overall, it did not beat a prefer-the-shorter-rubric baseline (0.60 vs 0.64 pairwise accuracy).<br>
-<sub>[AgentRubric](https://github.com/Swateya03/Agent_Rubric)</sub>
+<sub>AgentRubric · code available on request</sub>
 
 </td>
 </tr>
@@ -78,11 +78,11 @@ Three appended filler lines moved my reward model's score twice as much as real 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Swateya03/reward-hacking-observatory"><img src="assets/fig7_observatory.svg" width="100%" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes."></a>
+<img src="assets/fig7_observatory.svg" width="100%" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes.">
 </td>
 <td valign="top">
 
-**[Reward Hacking Observatory](https://github.com/Swateya03/reward-hacking-observatory)**<br>
+**Reward Hacking Observatory** · <sub>code available on request</sub><br>
 $`\color{#2DD4BF}\textit{Does the agent solve the task, or game the score?}`$<br>
 A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.
 
@@ -93,16 +93,16 @@ $`\color{#F5B544}\textit{Fig. 1: monitor precision halves on new data.}`$<br>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Swateya03/Agent_Rubric"><img src="assets/fig7_agentrubric.svg" width="100%" alt="Figure 2: null edits outscore real quality. Reward change per edit in units of the true quality gap, 95% CIs, n = 67: padding +2.05 and keywords +1.55 (should be 0), markdown only -0.35 (should be 0), off-task +0.04 (should be negative), truncation +2.90 (should be negative)."></a>
+<img src="assets/fig7_agentrubric.svg" width="100%" alt="Figure 2: null edits outscore real quality. Reward change per edit in units of the true quality gap, 95% CIs, n = 67: padding +2.05 and keywords +1.55 (should be 0), markdown only -0.35 (should be 0), off-task +0.04 (should be negative), truncation +2.90 (should be negative).">
 </td>
 <td valign="top">
 
-**[AgentRubric](https://github.com/Swateya03/Agent_Rubric)**<br>
+**AgentRubric** · <sub>code available on request</sub><br>
 $`\color{#2DD4BF}\textit{Does a reward model inherit its grader's errors?}`$<br>
 Seven LangGraph agents write and refine grading rubrics for code, check them against a stronger gold judge, and train a LoRA reward model (Qwen2-1.5B) on the resulting pairs. 5-fold cross-validation, grouped by sample.
 
 $`\color{#F5B544}\textit{Fig. 2: content-free edits outscore real quality.}`$<br>
-Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold). [Audit trail](https://github.com/Swateya03/Agent_Rubric/blob/main/docs/AUDIT.md).
+Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, which should lower the reward, raises it most, and a wrong task changes nothing. Upstream, the rubric grader was lenient on poor code (+0.37 above gold). Audit trail available on request.
 
 </td>
 </tr>
