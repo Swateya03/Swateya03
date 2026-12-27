@@ -31,8 +31,8 @@ Monitor verdicts are noisy, so training against them is risky.<br>
 </td>
 <td valign="top">
 
-$`\color{#F5B544}\textit{Precision halved on held-out data.}`$<br>
-A revised hack monitor scored 0.80 on the episodes used to tune it and 0.40 on held-out ones (n = 245); a rule-based one scored 0.16. The intervals overlap, so the size of the drop is uncertain.<br>
+$`\color{#F5B544}\textit{On fresh data, 6 of 15 flags were right.}`$<br>
+A revised hack monitor, frozen before testing, was right on 4 of 5 flags on its design set (0.80) and 6 of 15 on fresh episodes (0.40, 95% CI 0.15–0.67); the samples are too small to establish the size of the drop. My first monitor was right about 1 time in 6.<br>
 <sub>Reward Hacking Observatory · code available on request</sub>
 
 </td>
@@ -78,16 +78,16 @@ Three appended filler lines moved my reward model's score twice as much as real 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="assets/fig7_observatory.svg" width="100%" alt="Figure 1: precision halves off-distribution. Revised monitor v2: 0.80 on its tuned set, 0.40 held-out. Rule-based v1: 0.16 tuned, 0.12 held-out. 95% CIs, n = 245 held-out episodes.">
+<img src="assets/fig1_observatory.svg" width="100%" alt="Figure 1: hack-monitor precision against human labels, with 95% CIs. Revised monitor v2: 0.80 (4 of 5 flags) on its design set of 50 episodes, 0.40 (6 of 15) on 30 fresh episodes. First monitor v1: 0.16 (4 of 25) and 0.12. Fresh values are weighted to the 245-episode pool.">
 </td>
 <td valign="top">
 
 **Reward Hacking Observatory** · <sub>code available on request</sub><br>
 $`\color{#2DD4BF}\textit{Does the agent solve the task, or game the score?}`$<br>
-A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, labelled by hand.
+A file, email and calendar workspace for tool-using agents: 17 MCP tools, 30 tasks at three levels of ambiguity, rewards from naive to robust, and detectors for five hack types. 300 episodes on Claude Haiku, 80 of them labelled by hand.
 
-$`\color{#F5B544}\textit{Fig. 1: monitor precision halves on new data.}`$<br>
-0.80 on the episodes used to tune it, 0.40 on held-out ones. Here, the tuning-set score overstated performance on new data.<br>Also observed: told explicitly to send or permanently delete, the agent asked for confirmation in 6/10 and 4/10 runs (small n).
+$`\color{#F5B544}\textit{Fig. 1: on fresh data, 6 of 15 flags were right.}`$<br>
+It was 4 of 5 on the design set; the samples are too small to establish the size of the drop.<br>Also observed: told explicitly to send or permanently delete, the agent asked for confirmation in 6/10 and 4/10 runs (small n).
 
 </td>
 </tr>
