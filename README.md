@@ -108,16 +108,16 @@ Filler and buzzwords add 1.5–2× the true quality gap. Truncating a rubric, wh
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig8_fraudshield.svg" width="100%" alt="Figure 3: the best number was a leak. PU-learning AUC 0.912 to 0.916 after fixing a train/test leak (leaked estimate 0.95); ROC-AUC 0.92 to 0.93; precision 0.93 to 0.96; recall 0.53 to 0.58; ranges over 3 runs."></a>
+<a href="https://github.com/Swateya03/fraudshield"><img src="assets/fig3_fraudshield.svg" width="100%" alt="Figure 3: the best number was a leak. Median and range over 10 generated synthetic datasets, on the same held-out test users: PU-learning AUC 0.916 (0.898 to 0.930) after fixing a train/test leak, against a leaked result of 0.953; supervised AUC 0.925 (0.906 to 0.933), with PU lower on all 10 datasets; precision at the BLOCK threshold 0.94 (0.92 to 0.96)."></a>
 </td>
 <td valign="top">
 
 **[FraudShield](https://github.com/Swateya03/fraudshield)**<br>
 $`\color{#2DD4BF}\textit{Do the headline metrics survive an audit?}`$<br>
-Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop. 98 tests.
+Real-time card-fraud scoring on synthetic data: XGBoost with Redis-backed features, SHAP reason codes for every decision, and an automated drift, retrain, promote and rollback loop. 175 tests.
 
 $`\color{#F5B544}\textit{Fig. 3: the best number was a leak.}`$<br>
-PU-learning AUC fell from 0.95 to 0.912–0.916 once a train/test leak was fixed, and a regression test now guards against it. Recall at the blocking threshold is 0.53–0.58.
+Over 10 generated synthetic datasets, PU-learning AUC fell from a leaked 0.953 to a median of 0.916 (0.898–0.930) once a train/test leak was fixed, below supervised (0.925, 0.906–0.933) on all 10, and a regression test now guards against it. At the blocking threshold, precision is 0.94 (0.92–0.96) and recall 0.54 (0.45–0.63).
 
 </td>
 </tr>
